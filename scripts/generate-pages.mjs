@@ -82,7 +82,9 @@ const head = ({ title, description, url, type = "website", jsonLd = [] }) => `<!
 
     <title>${esc(title)} | Studio Axis</title>
     <meta name="description" content="${esc(description)}" />
-    <link rel="icon" type="image/svg+xml" href="../img/logo1.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <meta property="og:title" content="${esc(title)} | Studio Axis" />
     <meta property="og:description" content="${esc(description)}" />
