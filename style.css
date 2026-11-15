@@ -4305,13 +4305,16 @@ select {
   margin-bottom: 12px;
 }
 
-.project-materials ul {
+.article-body .project-materials ul {
+  list-style: none;
+  padding-left: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
 }
 
-.project-materials li {
+.article-body .project-materials li {
+  margin-top: 0;
   padding: 6px 14px;
   border: 1px solid #e2d6c8;
   border-radius: 999px;

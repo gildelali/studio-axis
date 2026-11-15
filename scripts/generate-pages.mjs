@@ -419,8 +419,8 @@ legalPages.forEach((l) => {
     header("__none__") +
     `<main id="main-content">` +
     hero({
-      image: "studiofooter.webp",
-      alt: "Estantería con libros y objetos de diseño",
+      image: l.hero,
+      alt: l.heroAlt,
       crumbs: `<a href="../index.html">Inicio</a> / ${esc(l.navLabel)}`,
       eyebrow: "Información legal",
       title: l.title,

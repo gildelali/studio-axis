@@ -16,6 +16,8 @@ export const AUTHOR = {
 export const legalPages = [
   {
     slug: "aviso-legal",
+    hero: "sketch.webp",
+    heroAlt: "Revista de arquitectura abierta con fotografías y planos",
     title: "Aviso Legal y Créditos",
     navLabel: "Aviso legal",
     description:
@@ -43,11 +45,13 @@ export const legalPages = [
   <li><strong>Iconos:</strong> <a href="https://fontawesome.com" target="_blank" rel="noopener">Font Awesome</a> (licencia gratuita).</li>
   <li><strong>Herramienta de compilación:</strong> <a href="https://vitejs.dev" target="_blank" rel="noopener">Vite</a>.</li>
   <li><strong>Envío de formularios:</strong> <a href="https://formsubmit.co" target="_blank" rel="noopener">FormSubmit</a>.</li>
-  <li><strong>Fotografías:</strong> las imágenes se utilizan exclusivamente con fines formativos y de demostración, sin uso comercial. Los derechos pertenecen a sus respectivos autores. Si eres autor de alguna imagen y quieres que se retire o se acredite de otra forma, escribe a <a href="mailto:${AUTHOR.email}">${AUTHOR.email}</a>.</li>
+  <li><strong>Fotografías:</strong> imágenes gratuitas de <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> y <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a>, utilizadas según la <a href="https://unsplash.com/license" target="_blank" rel="noopener">Licencia de Unsplash</a> y la <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Licencia de Pexels</a>. Gracias a todos los fotógrafos que comparten su trabajo. Si eres autor de alguna imagen y quieres que se te acredite por tu nombre o que se retire, escribe a <a href="mailto:${AUTHOR.email}">${AUTHOR.email}</a>.</li>
 </ul>`,
   },
   {
     slug: "privacidad",
+    hero: "contacthero.webp",
+    heroAlt: "Cúpula de vidrio con patrón geométrico vista desde abajo",
     title: "Política de Privacidad",
     navLabel: "Privacidad",
     description:
@@ -75,6 +79,8 @@ export const legalPages = [
   },
   {
     slug: "cookies",
+    hero: "footer4.webp",
+    heroAlt: "Fila de casas de colores con fachadas históricas",
     title: "Política de Cookies",
     navLabel: "Cookies",
     description:

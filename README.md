@@ -43,4 +43,4 @@ The live URL is set once in `vite.config.js` (`SITE_ORIGIN` and `BASE_PATH`). To
 - Design & development: Gilbert Delali Cudjoe
 - Fonts: Marcellus and Poppins (Google Fonts, SIL Open Font License)
 - Icons: Font Awesome Free
-- Photos are used for educational and demonstration purposes only. Rights belong to their respective authors. If you own an image and want it removed or credited differently, please open an issue.
+- Photos: free images from [Unsplash](https://unsplash.com) and [Pexels](https://www.pexels.com), used under the [Unsplash License](https://unsplash.com/license) and [Pexels License](https://www.pexels.com/license/). Thanks to all the photographers. If one of these is your photo and you'd like a named credit or removal, please open an issue.
