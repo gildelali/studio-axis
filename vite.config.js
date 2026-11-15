@@ -3,16 +3,18 @@ import fs from "fs";
 import { defineConfig } from "vite";
 
 // ---------------------------------------------------------------
-// SITE SETTINGS - change these two lines if the site moves.
-// SITE_ORIGIN: the domain only, no trailing slash.
-// BASE_PATH:   the folder on the server, with slashes on both ends.
-// Every canonical tag, og:url, og:image, sitemap.xml and
-// robots.txt is generated from these at build time.
+// SITE SETTINGS
+// CANONICAL_URL: the main address Google should index. Every
+//   canonical tag, og:url, og:image, sitemap.xml and robots.txt
+//   is built from it, wherever the site is hosted.
+// BASE_PATH: the folder the site is served from. Vercel serves it
+//   from the domain root; alm-area.com serves it from a sub-folder.
+//   Vercel sets process.env.VERCEL during its builds.
 // ---------------------------------------------------------------
-const SITE_ORIGIN = "https://alm-area.com";
-const BASE_PATH = "/wl/gilbert/studioaxis/";
+const CANONICAL_URL = "https://alm-area.com/wl/gilbert/studioaxis/";
+const BASE_PATH = process.env.VERCEL ? "/" : "/wl/gilbert/studioaxis/";
 
-const SITE_URL = SITE_ORIGIN + BASE_PATH;
+const SITE_URL = CANONICAL_URL;
 
 // Every HTML page: the five main pages plus the generated ones in
 // proyectos/, blog/ and legal/ (see scripts/generate-pages.mjs).
