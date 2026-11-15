@@ -3,9 +3,12 @@
   Client-side validation for the contact form: required fields,
   a basic email pattern check, and a lenient phone check (only
   runs if the visitor typed something in that optional field).
-  On success, shows a confirmation note and resets the form
-  (no backend here - this is a static site).
+  On success, sends the message through FormSubmit (an email
+  relay - see FORM_ENDPOINT below), then shows a confirmation note
+  and resets the form.
 ==============================*/
+
+export const FORM_ENDPOINT = "https://formsubmit.co/ajax/gildelali@gmail.com";
 
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("contact-form");
@@ -50,7 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return true;
   };
 
-  const fields = form.querySelectorAll("input, select, textarea");
+  const fields = form.querySelectorAll("input:not([name='_honey']), select, textarea");
 
   fields.forEach((field) => {
     field.addEventListener("blur", () => validateField(field));
@@ -78,22 +81,45 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // No backend on a static site - a brief loading state before the
-    // confirmation makes the interaction feel real instead of instant.
     if (submitBtn) {
       submitBtn.disabled = true;
       submitBtn.classList.add("is-loading");
     }
     if (submitLabel) submitLabel.textContent = "Enviando...";
+    if (submitNote) submitNote.classList.remove("is-visible", "is-error");
 
-    setTimeout(() => {
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.classList.remove("is-loading");
-      }
-      if (submitLabel) submitLabel.textContent = "Enviar Mensaje";
-      if (submitNote) submitNote.classList.add("is-visible");
-      form.reset();
-    }, 900);
+    const data = Object.fromEntries(new FormData(form));
+    data._subject = `Studio Axis - nuevo mensaje de ${data["first-name"]} ${data["last-name"]}`;
+    data._replyto = data.email;
+    data._template = "table";
+
+    fetch(FORM_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(data),
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error(res.status);
+        if (submitNote) {
+          submitNote.textContent =
+            "Gracias por escribirnos. Te responderemos en menos de 48 horas.";
+        }
+        form.reset();
+      })
+      .catch(() => {
+        if (submitNote) {
+          submitNote.textContent =
+            "No se ha podido enviar el mensaje. Inténtalo de nuevo o escribe a gildelali@gmail.com.";
+          submitNote.classList.add("is-error");
+        }
+      })
+      .finally(() => {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.classList.remove("is-loading");
+        }
+        if (submitLabel) submitLabel.textContent = "Enviar Mensaje";
+        if (submitNote) submitNote.classList.add("is-visible");
+      });
   });
 });

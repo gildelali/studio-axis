@@ -32,13 +32,37 @@ document.addEventListener("DOMContentLoaded", () => {
   if (newsletterForm) {
     newsletterForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const input = newsletterForm.querySelector("input");
+      const input = newsletterForm.querySelector("input[type='email']");
       const button = newsletterForm.querySelector("button");
-      if (input && button) {
-        button.textContent = "¡Gracias por suscribirte!";
-        button.disabled = true;
-        input.disabled = true;
+      if (!input || !button) return;
+      if (!input.checkValidity()) {
+        input.reportValidity();
+        return;
       }
+
+      const label = button.textContent;
+      button.disabled = true;
+      button.textContent = "Enviando...";
+
+      fetch("https://formsubmit.co/ajax/gildelali@gmail.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          email: input.value.trim(),
+          _subject: "Studio Axis - nueva suscripción a la newsletter",
+          _template: "table",
+        }),
+      })
+        .then((res) => {
+          if (!res.ok) throw new Error(res.status);
+          button.textContent = "¡Gracias por suscribirte!";
+          input.disabled = true;
+        })
+        .catch(() => {
+          button.disabled = false;
+          button.textContent = label;
+          alert("No se ha podido completar la suscripción. Inténtalo de nuevo más tarde.");
+        });
     });
   }
 });

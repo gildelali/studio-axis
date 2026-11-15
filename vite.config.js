@@ -1,4 +1,5 @@
 import { resolve } from "path";
+import fs from "fs";
 import { defineConfig } from "vite";
 
 // ---------------------------------------------------------------
@@ -8,18 +9,25 @@ import { defineConfig } from "vite";
 // Every canonical tag, og:url, og:image, sitemap.xml and
 // robots.txt is generated from these at build time.
 // ---------------------------------------------------------------
-const SITE_ORIGIN = "https://example.com";
+const SITE_ORIGIN = "https://alm-area.com";
 const BASE_PATH = "/wl/gilbert/studioaxis/";
 
 const SITE_URL = SITE_ORIGIN + BASE_PATH;
 
-const pages = {
-  main: "index.html",
-  studio: "studio.html",
-  projects: "projects.html",
-  contact: "contact.html",
-  blog: "blog.html",
-};
+// Every HTML page: the five main pages plus the generated ones in
+// proyectos/, blog/ and legal/ (see scripts/generate-pages.mjs).
+const SUBFOLDERS = ["proyectos", "blog", "legal"];
+const pages = [
+  ...fs.readdirSync(import.meta.dirname).filter((f) => f.endsWith(".html")),
+  ...SUBFOLDERS.flatMap((dir) =>
+    fs.existsSync(resolve(import.meta.dirname, dir))
+      ? fs
+          .readdirSync(resolve(import.meta.dirname, dir))
+          .filter((f) => f.endsWith(".html"))
+          .map((f) => `${dir}/${f}`)
+      : []
+  ),
+];
 
 // Replaces %SITE_URL% in the HTML and writes robots.txt + sitemap.xml
 // into dist/ so they ship with every build.
@@ -32,10 +40,11 @@ function seoFiles() {
     },
     generateBundle() {
       const today = new Date().toISOString().slice(0, 10);
-      const urls = Object.values(pages)
+      const urls = pages
         .map((file) => {
           const loc = file === "index.html" ? SITE_URL : SITE_URL + file;
-          const priority = file === "index.html" ? "1.0" : "0.8";
+          const priority =
+            file === "index.html" ? "1.0" : file.startsWith("legal/") ? "0.3" : file.includes("/") ? "0.6" : "0.8";
           return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${priority}</priority>\n  </url>`;
         })
         .join("\n");
@@ -61,8 +70,8 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: Object.fromEntries(
-        Object.entries(pages).map(([name, file]) => [
-          name,
+        pages.map((file) => [
+          file.replace(/\.html$/, "").replace("/", "-"),
           resolve(import.meta.dirname, file),
         ])
       ),

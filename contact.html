@@ -164,7 +164,7 @@
       <section class="projects-hero contact-hero">
         <img
           class="projects-hero-bg"
-          src="img/lastimage.jpg"
+          src="img/lastimage.webp"
           alt="Interior cálido con luz natural"
           fetchpriority="high"
         />
@@ -221,7 +221,7 @@
                 <i class="fa-solid fa-phone"></i>
               </div>
               <span class="contact-info-label">Llámanos</span>
-              <h3 class="contact-info-title">+34 000 000 000</h3>
+              <h3 class="contact-info-title"><a href="tel:+34745091851">+34 745 091 851</a></h3>
               <p class="contact-info-text">
                 De lunes a viernes<br />De 9:00 a 19:00
               </p>
@@ -232,7 +232,7 @@
                 <i class="fa-solid fa-envelope"></i>
               </div>
               <span class="contact-info-label">Correo electrónico</span>
-              <h3 class="contact-info-title">studio@studioaxis.com</h3>
+              <h3 class="contact-info-title"><a href="mailto:gildelali@gmail.com">gildelali@gmail.com</a></h3>
               <p class="contact-info-text">
                 Para nuevas consultas, prensa y colaboraciones en general.
               </p>
@@ -271,6 +271,7 @@
               </h2>
 
               <form id="contact-form" novalidate>
+                <input type="text" name="_honey" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
                 <div class="form-row">
                   <div class="form-group">
                     <label for="first-name">Nombre</label>
@@ -384,7 +385,7 @@
 
             <div class="contact-form-image reveal reveal-delay-1">
               <img
-                src="img/formpic.jpg"
+                src="img/formpic.webp"
                 alt="Sala de estar con diseño interior contemporáneo"
                 loading="lazy"
               />
@@ -554,7 +555,7 @@
       <section class="final-cta">
         <img
           class="final-cta-bg"
-          src="img/contactfooter.jpg"
+          src="img/contactfooter.webp"
           alt="Fachada arquitectónica con luz cálida al atardecer"
           loading="lazy"
         />
@@ -618,19 +619,19 @@
           <div class="footer-column">
             <h3 class="footer-title">Contacto</h3>
             <ul class="footer-links">
-              <li><a href="mailto:hello@studioaxis.com">hello@studioaxis.com</a></li>
-              <li><a href="tel:+34000000000">+34 000 000 000</a></li>
+              <li><a href="mailto:gildelali@gmail.com">gildelali@gmail.com</a></li>
+              <li><a href="tel:+34745091851">+34 745 091 851</a></li>
             </ul>
 
             <div class="footer-social">
-              <a href="#" class="footer-social-icon" aria-label="Instagram">
-                <i class="fa-brands fa-instagram"></i>
+              <a href="https://github.com/gildelali/studio-axis" class="footer-social-icon" aria-label="Código fuente en GitHub" target="_blank" rel="noopener">
+                <i class="fa-brands fa-github"></i>
               </a>
-              <a href="#" class="footer-social-icon" aria-label="Facebook">
-                <i class="fa-brands fa-facebook-f"></i>
+              <a href="mailto:gildelali@gmail.com" class="footer-social-icon" aria-label="Enviar un correo">
+                <i class="fa-solid fa-envelope"></i>
               </a>
-              <a href="#" class="footer-social-icon" aria-label="LinkedIn">
-                <i class="fa-brands fa-linkedin-in"></i>
+              <a href="tel:+34745091851" class="footer-social-icon" aria-label="Llamar por teléfono">
+                <i class="fa-solid fa-phone"></i>
               </a>
             </div>
           </div>
@@ -643,9 +644,14 @@
             © 2026 Studio Axis - Todos los derechos reservados.
           </p>
           <div class="footer-legal">
-            <a href="#">Privacidad</a> · <a href="#">Términos</a>
+            <a href="legal/privacidad.html">Privacidad</a> · <a href="legal/aviso-legal.html">Aviso legal</a> · <a href="legal/cookies.html">Cookies</a>
           </div>
         </div>
+
+        <p class="footer-credit">
+          Proyecto de portfolio ficticio · Diseño y desarrollo por
+          <a href="https://github.com/gildelali" target="_blank" rel="noopener">Gilbert Delali Cudjoe</a>
+        </p>
       </div>
     </footer>
 
@@ -655,6 +661,7 @@
 
     <script type="module" src="menu.js"></script>
     <script type="module" src="animations.js"></script>
+    <script type="module" src="notice.js"></script>
     <script type="module" src="contact-form.js"></script>
     <script type="module" src="faq-accordion.js"></script>
   </body>

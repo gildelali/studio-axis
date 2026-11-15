@@ -1,35 +1,46 @@
 # Studio Axis
 
-Static multi-page website for **Studio Axis**, a fictional architecture and interior design studio based in Donostia-San Sebastián. Built with plain HTML, CSS and JavaScript, bundled with [Vite](https://vitejs.dev/).
+**Live site:** https://alm-area.com/wl/gilbert/studioaxis/
 
-## Pages
+A multi-page website for **Studio Axis**, a *fictional* architecture and interior design studio based in Donostia-San Sebastián. Designed and built by **Gilbert Delali Cudjoe** as a portfolio project. All projects, team members, testimonials and articles are invented.
 
-| Page | File |
-| --- | --- |
-| Home | `index.html` |
-| Studio / team | `studio.html` |
-| Projects | `projects.html` |
-| Blog | `blog.html` |
-| Contact | `contact.html` |
+Built with plain HTML, CSS and JavaScript, bundled with [Vite](https://vitejs.dev/).
 
-## Features
+## What's inside
 
-- Responsive layout with mobile navigation
-- Scroll-reveal animations, animated stat counters, scroll progress bar
-- Portfolio and team carousels, project and blog filters
-- FAQ accordion and client-side contact form validation
-- SEO: per-page meta descriptions, canonical URLs, Open Graph / Twitter cards, JSON-LD structured data, generated `sitemap.xml` and `robots.txt`
+- **5 main pages:** home, studio/team, projects, blog and contact
+- **12 project case studies** (`proyectos/`), **11 blog articles** (`blog/`) and **3 legal pages** (`legal/`), generated from data in `content/`
+- Responsive layout with mobile navigation, scroll-reveal animations, carousels and filters
+- Working contact and newsletter forms, sent by email through [FormSubmit](https://formsubmit.co)
+- Portfolio notice banner. No tracking cookies.
+- SEO: unique titles and descriptions, canonical URLs, Open Graph and Twitter cards, JSON-LD structured data (organization, FAQ, blog posts, breadcrumbs), generated `sitemap.xml` and `robots.txt`
+- Images optimised to WebP (13.5 MB → 6 MB)
+
+## Project structure
+
+```
+content/            data for generated pages (projects, articles, legal)
+scripts/
+  generate-pages.mjs  builds proyectos/, blog/ and legal/ from content/
+  optimize-images.mjs converts images to resized WebP
+img/                optimised images
+public/             files copied as-is (social share image)
+*.html *.css *.js   main pages, styles and scripts
+```
 
 ## Development
 
 ```bash
 npm install
-npm run dev      # local dev server
-npm run build    # production build into dist/
+npm run dev      # regenerate pages + local dev server
+npm run build    # regenerate pages + production build into dist/
 ```
 
-The live URL is set once in `vite.config.js` (`SITE_ORIGIN` and `BASE_PATH`). Canonical tags, social tags, the sitemap and robots.txt are all generated from it.
+The live URL is set once in `vite.config.js` (`SITE_ORIGIN` and `BASE_PATH`). To deploy, upload the contents of `dist/` to the server folder.
 
 ## Credits
 
-Photos are used for educational purposes. Testimonials, team members and contact details are placeholders.
+- Design & development: Gilbert Delali Cudjoe
+- Fonts: Marcellus and Poppins (Google Fonts, SIL Open Font License)
+- Icons: Font Awesome Free
+- Photos are used for educational and demonstration purposes only. Rights belong to their respective authors. If you own an image and want it removed or credited differently, please open an issue.

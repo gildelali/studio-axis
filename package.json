@@ -1,17 +1,21 @@
 {
   "name": "studio-axis",
   "version": "1.0.0",
-  "description": "",
+  "description": "Studio Axis - fictional architecture studio website (portfolio project)",
   "main": "animations.js",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build"
+    "generate": "node scripts/generate-pages.mjs",
+    "dev": "npm run generate && vite",
+    "build": "npm run generate && vite build",
+    "optimize-images": "node scripts/optimize-images.mjs"
   },
   "keywords": [],
-  "author": "",
+  "author": "Gilbert Delali Cudjoe",
   "license": "ISC",
   "type": "module",
   "devDependencies": {
+    "sharp": "^0.34.5",
     "vite": "^8.2.0"
-  }
+  },
+  "private": true
 }
