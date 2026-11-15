@@ -1,0 +1,259 @@
+/* ---------- Header ---------- */
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 1.5rem 0;
+  background: transparent;
+  transition:
+    background-color 0.35s ease,
+    padding 0.35s ease,
+    box-shadow 0.35s ease,
+    backdrop-filter 0.35s ease;
+}
+
+/* Header after scrolling */
+
+.header.scrolled {
+  background: var(--primary);
+  backdrop-filter: blur(12px);
+  padding: 0.9rem 0;
+  box-shadow: var(--shadow-light);
+}
+
+/* ---------- Navigation ---------- */
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+/* ---------- Logo ---------- */
+
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.logo img {
+  width: 80px;
+  height: auto;
+  display: block;
+  transition: width 0.35s ease;
+}
+
+.header.scrolled .logo img {
+  width: 54px;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+}
+
+/* Nav links are always white: on the homepage the hero
+   overlay guarantees contrast, and on inner pages the
+   dark .page-banner sits directly behind the header. */
+.nav-menu a {
+  position: relative;
+  text-decoration: none;
+  font-family: var(--body-font);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  transition: color 0.3s ease;
+}
+
+/* ---------- Underline Animation ---------- */
+
+.nav-menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 100%;
+  height: 2px;
+  background: var(--secondary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.nav-menu a:hover::after,
+.nav-menu a.active::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Hover / Active ---------- */
+
+.nav-menu a:hover,
+.nav-menu a.active {
+  color: var(--secondary);
+}
+
+/* ---------- CTA Placeholder ---------- */
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/*==================================================
+  HAMBURGER
+====================================================*/
+
+.hamburger {
+  width: 40px;
+  height: 30px;
+  position: relative;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 1200;
+}
+
+.hamburger span {
+  position: absolute;
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: #ffffff;
+  transition: all 0.35s ease;
+}
+
+/* Header scrolled -> bars stay white against the dark bg */
+
+.header.scrolled .hamburger span {
+  background: var(--white);
+}
+
+/* Bar positions */
+
+.hamburger span:nth-child(1) {
+  top: 5px;
+}
+
+.hamburger span:nth-child(2) {
+  top: 14px;
+}
+
+.hamburger span:nth-child(3) {
+  top: 23px;
+}
+
+/*==================================================
+  HAMBURGER ANIMATION
+====================================================*/
+.hamburger.active span:nth-child(1) {
+  top: 14px;
+  transform: rotate(45deg);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  top: 14px;
+  transform: rotate(-45deg);
+}
+
+.hamburger.active span {
+  background: var(--secondary);
+}
+
+/* .header.scrolled .hamburger span (3 classes) otherwise outranks
+   .hamburger.active span (2 classes), so opening the menu anywhere
+   past the top of the page kept the bars white - invisible against
+   the white mobile panel. This wins on specificity (4 classes)
+   regardless of scroll state. */
+.header.scrolled .hamburger.active span {
+  background: var(--secondary);
+}
+
+/*==================================================
+  MOBILE MENU
+====================================================*/
+
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 320px;
+    max-width: 85%;
+    height: 100vh;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    background: #ffffff;
+    box-shadow: -12px 0 40px rgba(0, 0, 0, 0.12);
+    opacity: 0;
+    transition:
+      right 0.4s ease,
+      opacity 0.4s ease;
+    z-index: 1100;
+  }
+
+  .nav-menu.active {
+    right: 0;
+    opacity: 1;
+  }
+
+  .nav-menu a {
+    color: var(--primary);
+    font-size: 1.2rem;
+    font-family: var(--heading-font);
+  }
+
+  .nav-menu a:hover,
+  .nav-menu a.active {
+    color: var(--secondary);
+  }
+
+  .nav-menu a::after {
+    background: var(--secondary);
+  }
+
+  .header {
+    padding: 1.2rem 0;
+  }
+
+  .header.scrolled {
+    padding: 0.8rem 0;
+  }
+
+  .logo img {
+    width: 66px;
+  }
+
+  .header.scrolled .logo img {
+    width: 54px;
+  }
+
+  .btn-primaryp {
+    display: none;
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "studio-axis",
+  "version": "1.0.0",
+  "description": "",
+  "main": "animations.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "vite": "^8.2.0"
+  }
+}
