@@ -2,10 +2,6 @@
 node_modules/
 dist/
 
-# Images not used by the site
-_unused-images/
-_original-images/
-
 # Secrets / local config
 .env
 .env.*
