@@ -1,6 +1,7 @@
 # Studio Axis
 
-**Live site:** https://alm-area.com/wl/gilbert/studioaxis/
+**Live site:** https://alm-area.com/wl/gilbert/studioaxis/  
+**Mirror (Vercel):** https://studio-axis-ten.vercel.app
 
 A multi-page website for **Studio Axis**, a *fictional* architecture and interior design studio based in Donostia-San Sebastián. Designed and built by **Gilbert Delali Cudjoe** as a portfolio project. All projects, team members, testimonials and articles are invented.
 
@@ -36,7 +37,10 @@ npm run dev      # regenerate pages + local dev server
 npm run build    # regenerate pages + production build into dist/
 ```
 
-The live URL is set once in `vite.config.js` (`SITE_ORIGIN` and `BASE_PATH`). To deploy, upload the contents of `dist/` to the server folder.
+The main URL is set once in `vite.config.js` (`CANONICAL_URL`); canonical tags, social tags and the sitemap always point there. `BASE_PATH` switches automatically: `/` on Vercel, `/wl/gilbert/studioaxis/` otherwise.
+
+- **alm-area.com:** run `npm run build` and upload the contents of `dist/` over FTP.
+- **Vercel:** deploys automatically on every push to `main`.
 
 ## Credits
 
