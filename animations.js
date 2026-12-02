@@ -47,25 +47,26 @@ if (revealEls.length) {
 
 /*==============================
   Stat Counters
-  Animates each .stat-number from 0 up to its data-count
-  value once it scrolls into view (used in the About section).
+  The HTML already holds each final value (e.g. "80+"), so the
+  numbers are right without JS or with reduced motion. Otherwise
+  each .stat-number is reset to 0 here and counts up to its
+  data-count value once it scrolls into view.
 ==============================*/
 
 const statEls = document.querySelectorAll(".stat-number");
 
-if (statEls.length) {
-  const prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
+const prefersReducedMotionStats = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
+if (statEls.length && !prefersReducedMotionStats) {
+  statEls.forEach((el) => {
+    el.textContent = "0" + (el.dataset.suffix || "");
+  });
 
   const animateCount = (el) => {
     const target = parseInt(el.dataset.count, 10) || 0;
     const suffix = el.dataset.suffix || "";
-
-    if (prefersReducedMotion) {
-      el.textContent = target + suffix;
-      return;
-    }
 
     const duration = 1500;
     const start = performance.now();
