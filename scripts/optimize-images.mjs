@@ -10,7 +10,7 @@ import path from "path";
 
 const OUT = "img";
 const BACKUP = "_original-images";
-const SMALL = /^(Adriano_Alfaro|Amy_Hansen|Elliot_Park|brittney|matthew|nathan|raulvidal|sofiareyes)\./;
+const SMALL = /^(Inaki_Etxeberria|Lucia_Moreno|Javier_Ruiz|ainhoaallende|mikelolano|danielmora|raulvidal|sofiareyes)\./;
 
 fs.mkdirSync(BACKUP, { recursive: true });
 const sources = [OUT, ...process.argv.slice(2)];
