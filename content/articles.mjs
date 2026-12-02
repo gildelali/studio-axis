@@ -21,7 +21,7 @@ export const articles = [
     body: `
 <p>Antes de dibujar una sola pared, pasamos tiempo en el solar observando el sol. Dónde amanece, a qué hora entra la luz más dura, qué estancias recibirán la luz fría del norte. Esa observación decide más sobre la calidad final de una casa que cualquier acabado.</p>
 <h2>La orientación, primera decisión</h2>
-<p>En la península, una fachada sur bien protegida es el mejor aliado de una vivienda: recibe sol bajo en invierno, que calienta y alegra, y sol alto en verano, fácil de controlar con un simple voladizo. Por eso solemos situar allí el salón y la cocina, las estancias en las que pasamos más horas despiertos.</p>
+<p>En la Península, una fachada sur bien protegida es el mejor aliado de una vivienda: recibe sol bajo en invierno, que calienta y alegra, y sol alto en verano, fácil de controlar con un simple voladizo. Por eso solemos situar allí el salón y la cocina, las estancias en las que pasamos más horas despiertos.</p>
 <p>El norte, en cambio, ofrece una luz constante y difusa, ideal para estudios, bibliotecas o talleres. El este acompaña bien a los dormitorios y los desayunos; el oeste exige más cuidado, porque su sol bajo de la tarde deslumbra y sobrecalienta.</p>
 <h2>El tamaño y la posición de los huecos</h2>
 <p>Una ventana más grande no siempre significa más luz útil. Una ventana alta ilumina mucho más profundo que una ventana ancha a media altura, y un hueco junto a una pared lateral la convierte en una superficie luminosa que reparte la luz por toda la habitación.</p>
@@ -67,7 +67,7 @@ export const articles = [
   },
   {
     slug: "planos-planta-abierta",
-    title: "Planos de planta abierta: todo lo que debes saber",
+    title: "Plantas abiertas: todo lo que debes saber",
     category: "Arquitectura",
     date: "2026-06-18",
     readTime: 6,
@@ -302,7 +302,7 @@ export const articles = [
     category: "Noticias del estudio",
     date: "2026-09-15",
     readTime: 3,
-    author: "Raul Vidal",
+    author: "Raúl Vidal",
     image: "blogimage1.webp",
     alt: "Buhardilla luminosa con lucernarios",
     excerpt:

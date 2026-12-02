@@ -19,11 +19,15 @@ const index = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 
 const TEAM = {
   "Matthew Nolter": { img: "matthew.webp", role: "Fundador y arquitecto principal" },
-  "Nathan Mora": { img: "nathan.webp", role: "Arquitecto senior" },
+  "Nathan Mora": { img: "nathan.webp", role: "Arquitecto sénior" },
   "Brittney Allen": { img: "brittney.webp", role: "Diseñadora de interiores" },
   "Sofía Reyes": { img: "sofiareyes.webp", role: "Diseñadora de interiores" },
-  "Raul Vidal": { img: "raulvidal.webp", role: "Coordinador de estudio" },
+  "Raúl Vidal": { img: "raulvidal.webp", role: "Coordinador de estudio" },
 };
+
+// How each category reads after "Proyecto" in meta descriptions:
+// adjectives stay as they are, nouns need "de" ("Proyecto de renovación").
+const CATEGORY_PHRASE = { Interiorismo: "de interiorismo", "Renovación": "de renovación" };
 
 const MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 const formatDate = (iso) => {
@@ -192,7 +196,7 @@ projects.forEach((p, i) => {
   const html =
     head({
       title: `${p.title}, ${p.location}`,
-      description: `${p.summary} Proyecto ${p.category.toLowerCase()} de ${p.area} en ${p.location}.`,
+      description: `${p.summary} Proyecto ${CATEGORY_PHRASE[p.category] ?? p.category.toLowerCase()} de ${p.area} en ${p.location}.`,
       url,
       jsonLd: [breadcrumbLd([["Inicio", ""], ["Proyectos", "projects.html"], [p.title, url]])],
     }) +
