@@ -12,7 +12,7 @@ export const articles = [
     category: "Arquitectura",
     date: "2026-07-12",
     readTime: 5,
-    author: "Matthew Nolter",
+    author: "Mikel Olano",
     image: "mainblog.webp",
     alt: "Dormitorio luminoso con grandes ventanales",
     excerpt:
@@ -42,7 +42,7 @@ export const articles = [
     category: "Arquitectura",
     date: "2026-07-28",
     readTime: 5,
-    author: "Nathan Mora",
+    author: "Daniel Mora",
     image: "salablog.webp",
     alt: "Patio exterior acondicionado como sala de estar",
     excerpt:
@@ -71,7 +71,7 @@ export const articles = [
     category: "Arquitectura",
     date: "2026-06-18",
     readTime: 6,
-    author: "Nathan Mora",
+    author: "Daniel Mora",
     image: "blog3.webp",
     alt: "Espacio diáfano de hormigón con ventanal corrido",
     excerpt:
@@ -101,7 +101,7 @@ export const articles = [
     category: "Arquitectura",
     date: "2026-05-20",
     readTime: 4,
-    author: "Brittney Allen",
+    author: "Ainhoa Allende",
     image: "blog4.webp",
     alt: "Salón cálido iluminado por luz natural",
     excerpt:
@@ -158,7 +158,7 @@ export const articles = [
     category: "Interiorismo",
     date: "2026-03-30",
     readTime: 5,
-    author: "Brittney Allen",
+    author: "Ainhoa Allende",
     image: "blog1.webp",
     alt: "Salón tranquilo en tonos neutros con iluminación indirecta",
     excerpt:
@@ -212,7 +212,7 @@ export const articles = [
     category: "Sostenibilidad",
     date: "2026-02-10",
     readTime: 7,
-    author: "Matthew Nolter",
+    author: "Mikel Olano",
     image: "blogimage6.webp",
     alt: "Salón cálido con materiales naturales y chimenea",
     excerpt:
@@ -246,7 +246,7 @@ export const articles = [
     category: "Sostenibilidad",
     date: "2026-01-21",
     readTime: 7,
-    author: "Nathan Mora",
+    author: "Daniel Mora",
     image: "blog6.webp",
     alt: "Fachada moderna con criterios de diseño pasivo",
     excerpt:
@@ -273,7 +273,7 @@ export const articles = [
     category: "Renovación",
     date: "2025-12-09",
     readTime: 6,
-    author: "Matthew Nolter",
+    author: "Mikel Olano",
     image: "blog2.webp",
     alt: "Cocina con barra de madera en una vivienda reformada",
     excerpt:
@@ -294,7 +294,7 @@ export const articles = [
 <p>Las instalaciones eléctricas y de fontanería, el aislamiento y la distribución de cocinas y baños casi siempre deben renovarse por completo. Hacerlo de forma discreta, sin romper los elementos que queremos conservar, es donde está el verdadero oficio.</p>
 <h2>Lo nuevo debe parecer nuevo</h2>
 <p>No intentamos imitar lo antiguo. Las intervenciones contemporáneas deben ser reconocibles, sencillas y reversibles, de modo que dialoguen con lo existente sin falsearlo.</p>
-<p>El resultado ideal es una casa en la que no se sabe muy bien qué es original y qué es nuevo, pero en la que todo funciona.</p>`,
+<p>El resultado ideal es una casa en la que lo original y lo nuevo se distinguen a simple vista, pero conviven con naturalidad y todo funciona.</p>`,
   },
   {
     slug: "celebrando-80-proyectos",
