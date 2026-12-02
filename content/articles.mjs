@@ -8,7 +8,7 @@
 export const articles = [
   {
     slug: "luz-natural-espacios-interiores",
-    title: "Cómo la Luz Natural Da Forma a los Espacios Interiores",
+    title: "Cómo la luz natural da forma a los espacios interiores",
     category: "Arquitectura",
     date: "2026-07-12",
     readTime: 5,
@@ -38,7 +38,7 @@ export const articles = [
   },
   {
     slug: "patio-como-sala-de-estar",
-    title: "Diseñando el Patio como una Sala de Estar",
+    title: "Diseñando el patio como una sala de estar",
     category: "Arquitectura",
     date: "2026-07-28",
     readTime: 5,
@@ -67,7 +67,7 @@ export const articles = [
   },
   {
     slug: "planos-planta-abierta",
-    title: "Planos de Planta Abierta: Todo lo que Debes Saber",
+    title: "Planos de planta abierta: todo lo que debes saber",
     category: "Arquitectura",
     date: "2026-06-18",
     readTime: 6,
@@ -97,7 +97,7 @@ export const articles = [
   },
   {
     slug: "el-poder-de-la-luz-natural",
-    title: "El Poder de la Luz Natural",
+    title: "El poder de la luz natural",
     category: "Arquitectura",
     date: "2026-05-20",
     readTime: 4,
@@ -125,7 +125,7 @@ export const articles = [
   },
   {
     slug: "espacios-pequenos-grandes-ideas",
-    title: "Espacios Pequeños, Grandes Ideas",
+    title: "Espacios pequeños, grandes ideas",
     category: "Arquitectura",
     date: "2026-04-22",
     readTime: 5,
@@ -154,7 +154,7 @@ export const articles = [
   },
   {
     slug: "disenando-espacios-tranquilos",
-    title: "Diseñando Espacios Tranquilos para Vivir",
+    title: "Diseñando espacios tranquilos para vivir",
     category: "Interiorismo",
     date: "2026-03-30",
     readTime: 5,
@@ -181,7 +181,7 @@ export const articles = [
   },
   {
     slug: "calma-interiores-minimalistas",
-    title: "Creando Calma a Través de Interiores Minimalistas",
+    title: "Creando calma a través de interiores minimalistas",
     category: "Interiorismo",
     date: "2026-03-04",
     readTime: 4,
@@ -208,7 +208,7 @@ export const articles = [
   },
   {
     slug: "acabados-sostenibles",
-    title: "Cómo Elegir Acabados Sostenibles",
+    title: "Cómo elegir acabados sostenibles",
     category: "Sostenibilidad",
     date: "2026-02-10",
     readTime: 7,
@@ -242,7 +242,7 @@ export const articles = [
   },
   {
     slug: "principios-diseno-pasivo",
-    title: "Principios del Diseño Pasivo",
+    title: "Principios del diseño pasivo",
     category: "Sostenibilidad",
     date: "2026-01-21",
     readTime: 7,
@@ -269,7 +269,7 @@ export const articles = [
   },
   {
     slug: "restaurando-caracter-sin-perder-funcion",
-    title: "Restaurando el Carácter Sin Perder la Función",
+    title: "Restaurando el carácter sin perder la función",
     category: "Renovación",
     date: "2025-12-09",
     readTime: 6,
@@ -298,8 +298,8 @@ export const articles = [
   },
   {
     slug: "celebrando-80-proyectos",
-    title: "Celebrando 80 Proyectos Completados",
-    category: "Noticias del Estudio",
+    title: "Celebrando 80 proyectos completados",
+    category: "Noticias del estudio",
     date: "2026-09-15",
     readTime: 3,
     author: "Raul Vidal",

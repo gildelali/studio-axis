@@ -18,7 +18,7 @@ export const legalPages = [
     slug: "aviso-legal",
     hero: "sketch.webp",
     heroAlt: "Revista de arquitectura abierta con fotografías y planos",
-    title: "Aviso Legal y Créditos",
+    title: "Aviso legal y créditos",
     navLabel: "Aviso legal",
     description:
       "Aviso legal de Studio Axis: un proyecto de portfolio ficticio diseñado y desarrollado por Gilbert Delali Cudjoe.",
@@ -52,7 +52,7 @@ export const legalPages = [
     slug: "privacidad",
     hero: "contacthero.webp",
     heroAlt: "Cúpula de vidrio con patrón geométrico vista desde abajo",
-    title: "Política de Privacidad",
+    title: "Política de privacidad",
     navLabel: "Privacidad",
     description:
       "Cómo trata este sitio de portfolio los datos que envías a través de los formularios de contacto y newsletter.",
@@ -81,7 +81,7 @@ export const legalPages = [
     slug: "cookies",
     hero: "footer4.webp",
     heroAlt: "Fila de casas de colores con fachadas históricas",
-    title: "Política de Cookies",
+    title: "Política de cookies",
     navLabel: "Cookies",
     description:
       "Este sitio de portfolio no utiliza cookies de seguimiento ni de publicidad. Te explicamos qué se guarda en tu navegador.",
