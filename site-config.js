@@ -18,3 +18,8 @@ export const SITE_EMAIL = "hola@studioaxis.example";
 // Used by contact-form.js (contact form) and blog-filter.js (newsletter).
 export const FORM_ENDPOINT =
   "https://formsubmit.co/ajax/REPLACE_WITH_FORMSUBMIT_ID";
+
+// False while FORM_ENDPOINT is empty or still holds the placeholder, so the
+// forms show their error message instead of posting to a dead address.
+export const isFormEndpointSet = () =>
+  Boolean(FORM_ENDPOINT) && !FORM_ENDPOINT.includes("REPLACE_WITH");
