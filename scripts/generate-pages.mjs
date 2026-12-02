@@ -18,12 +18,16 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 const index = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 
 const TEAM = {
-  "Matthew Nolter": { img: "matthew.webp", role: "Fundador y Arquitecto Principal" },
-  "Nathan Mora": { img: "nathan.webp", role: "Arquitecto Senior" },
-  "Brittney Allen": { img: "brittney.webp", role: "Diseñadora de Interiores" },
-  "Sofía Reyes": { img: "sofiareyes.webp", role: "Diseñadora de Interiores" },
-  "Raul Vidal": { img: "raulvidal.webp", role: "Coordinador de Estudio" },
+  "Mikel Olano": { img: "matthew.webp", role: "Fundador y arquitecto principal" },
+  "Daniel Mora": { img: "nathan.webp", role: "Arquitecto sénior" },
+  "Ainhoa Allende": { img: "brittney.webp", role: "Diseñadora de interiores" },
+  "Sofía Reyes": { img: "sofiareyes.webp", role: "Diseñadora de interiores" },
+  "Raúl Vidal": { img: "raulvidal.webp", role: "Coordinador de estudio" },
 };
+
+// How each category reads after "Proyecto" in meta descriptions:
+// adjectives stay as they are, nouns need "de" ("Proyecto de renovación").
+const CATEGORY_PHRASE = { Interiorismo: "de interiorismo", "Renovación": "de renovación" };
 
 const MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 const formatDate = (iso) => {
@@ -160,7 +164,7 @@ const finalCta = (heading) => `
           <div class="container">
             <div class="final-cta-content">
               <h2 class="final-cta-title heading-l reveal">${heading}</h2>
-              <a href="../contact.html" class="btn btn-secondary cta-button reveal reveal-delay-1">Solicitar una Consulta</a>
+              <a href="../contact.html" class="btn btn-secondary cta-button reveal reveal-delay-1">Solicitar una consulta</a>
             </div>
           </div>
         </div>
@@ -192,7 +196,7 @@ projects.forEach((p, i) => {
   const html =
     head({
       title: `${p.title}, ${p.location}`,
-      description: `${p.summary} Proyecto ${p.category.toLowerCase()} de ${p.area} en ${p.location}.`,
+      description: `${p.summary} Proyecto ${CATEGORY_PHRASE[p.category] ?? p.category.toLowerCase()} de ${p.area} en ${p.location}.`,
       url,
       jsonLd: [breadcrumbLd([["Inicio", ""], ["Proyectos", "projects.html"], [p.title, url]])],
     }) +
@@ -215,7 +219,7 @@ projects.forEach((p, i) => {
             </div>
 
             <div class="featured-project-content reveal reveal-delay-1">
-              <span class="general-eyebrow text-gold">Ficha del Proyecto</span>
+              <span class="general-eyebrow text-gold">Ficha del proyecto</span>
               <h2 class="featured-project-title heading-l" style="margin-top: 16px">${esc(p.title)}</h2>
 
               <div class="featured-project-meta">
@@ -237,11 +241,11 @@ projects.forEach((p, i) => {
               </div>
 
               <div class="featured-project-story">
-                <h3>El Reto</h3>
+                <h3>El reto</h3>
                 <p>${esc(p.challenge)}</p>
-                <h3>La Solución</h3>
+                <h3>La solución</h3>
                 <p>${esc(p.solution)}</p>
-                <h3>El Resultado</h3>
+                <h3>El resultado</h3>
                 <p>${esc(p.result)}</p>
               </div>
             </div>
@@ -274,7 +278,7 @@ projects.forEach((p, i) => {
         </div>
       </section>
 ` +
-    finalCta("¿Tienes un Proyecto<br />en Mente?") +
+    finalCta("¿Tienes un proyecto<br />en mente?") +
     `
     </main>
 
@@ -298,7 +302,7 @@ const blogCard = (a) => `
                 <h3 class="blog-title">${esc(a.title)}</h3>
                 <p class="blog-excerpt">${esc(a.excerpt)}</p>
                 <a href="${a.slug}.html" class="project-link">
-                  Leer Artículo
+                  Leer artículo
                   <i class="fa-solid fa-arrow-right"></i>
                 </a>
               </div>
@@ -376,7 +380,7 @@ articles.forEach((a) => {
           <div class="article-back">
             <a href="../blog.html" class="project-link">
               <i class="fa-solid fa-arrow-left"></i>
-              Volver al Blog
+              Volver al blog
             </a>
           </div>
         </div>
@@ -386,8 +390,8 @@ articles.forEach((a) => {
         <div class="container">
           <div class="blog-header reveal">
             <div>
-              <span class="general-eyebrow text-gold">Sigue Leyendo</span>
-              <h2 class="general-title heading-l">Artículos <span class="text-gold">Relacionados</span></h2>
+              <span class="general-eyebrow text-gold">Sigue leyendo</span>
+              <h2 class="general-title heading-l">Artículos <span class="text-gold">relacionados</span></h2>
             </div>
           </div>
           <div class="blog-grid">${related.map(blogCard).join("")}
@@ -395,7 +399,7 @@ articles.forEach((a) => {
         </div>
       </section>
 ` +
-    finalCta("¿Quieres Aplicar Estas Ideas<br />a Tu Espacio?") +
+    finalCta("¿Quieres aplicar estas ideas<br />a tu espacio?") +
     `
     </main>
 

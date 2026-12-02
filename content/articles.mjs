@@ -8,11 +8,11 @@
 export const articles = [
   {
     slug: "luz-natural-espacios-interiores",
-    title: "Cómo la Luz Natural Da Forma a los Espacios Interiores",
+    title: "Cómo la luz natural da forma a los espacios interiores",
     category: "Arquitectura",
     date: "2026-07-12",
     readTime: 5,
-    author: "Matthew Nolter",
+    author: "Mikel Olano",
     image: "mainblog.webp",
     alt: "Dormitorio luminoso con grandes ventanales",
     excerpt:
@@ -21,7 +21,7 @@ export const articles = [
     body: `
 <p>Antes de dibujar una sola pared, pasamos tiempo en el solar observando el sol. Dónde amanece, a qué hora entra la luz más dura, qué estancias recibirán la luz fría del norte. Esa observación decide más sobre la calidad final de una casa que cualquier acabado.</p>
 <h2>La orientación, primera decisión</h2>
-<p>En la península, una fachada sur bien protegida es el mejor aliado de una vivienda: recibe sol bajo en invierno, que calienta y alegra, y sol alto en verano, fácil de controlar con un simple voladizo. Por eso solemos situar allí el salón y la cocina, las estancias en las que pasamos más horas despiertos.</p>
+<p>En la Península, una fachada sur bien protegida es el mejor aliado de una vivienda: recibe sol bajo en invierno, que calienta y alegra, y sol alto en verano, fácil de controlar con un simple voladizo. Por eso solemos situar allí el salón y la cocina, las estancias en las que pasamos más horas despiertos.</p>
 <p>El norte, en cambio, ofrece una luz constante y difusa, ideal para estudios, bibliotecas o talleres. El este acompaña bien a los dormitorios y los desayunos; el oeste exige más cuidado, porque su sol bajo de la tarde deslumbra y sobrecalienta.</p>
 <h2>El tamaño y la posición de los huecos</h2>
 <p>Una ventana más grande no siempre significa más luz útil. Una ventana alta ilumina mucho más profundo que una ventana ancha a media altura, y un hueco junto a una pared lateral la convierte en una superficie luminosa que reparte la luz por toda la habitación.</p>
@@ -38,11 +38,11 @@ export const articles = [
   },
   {
     slug: "patio-como-sala-de-estar",
-    title: "Diseñando el Patio como una Sala de Estar",
+    title: "Diseñando el patio como una sala de estar",
     category: "Arquitectura",
     date: "2026-07-28",
     readTime: 5,
-    author: "Nathan Mora",
+    author: "Daniel Mora",
     image: "salablog.webp",
     alt: "Patio exterior acondicionado como sala de estar",
     excerpt:
@@ -67,11 +67,11 @@ export const articles = [
   },
   {
     slug: "planos-planta-abierta",
-    title: "Planos de Planta Abierta: Todo lo que Debes Saber",
+    title: "Plantas abiertas: todo lo que debes saber",
     category: "Arquitectura",
     date: "2026-06-18",
     readTime: 6,
-    author: "Nathan Mora",
+    author: "Daniel Mora",
     image: "blog3.webp",
     alt: "Espacio diáfano de hormigón con ventanal corrido",
     excerpt:
@@ -97,11 +97,11 @@ export const articles = [
   },
   {
     slug: "el-poder-de-la-luz-natural",
-    title: "El Poder de la Luz Natural",
+    title: "El poder de la luz natural",
     category: "Arquitectura",
     date: "2026-05-20",
     readTime: 4,
-    author: "Brittney Allen",
+    author: "Ainhoa Allende",
     image: "blog4.webp",
     alt: "Salón cálido iluminado por luz natural",
     excerpt:
@@ -125,7 +125,7 @@ export const articles = [
   },
   {
     slug: "espacios-pequenos-grandes-ideas",
-    title: "Espacios Pequeños, Grandes Ideas",
+    title: "Espacios pequeños, grandes ideas",
     category: "Arquitectura",
     date: "2026-04-22",
     readTime: 5,
@@ -154,11 +154,11 @@ export const articles = [
   },
   {
     slug: "disenando-espacios-tranquilos",
-    title: "Diseñando Espacios Tranquilos para Vivir",
+    title: "Diseñando espacios tranquilos para vivir",
     category: "Interiorismo",
     date: "2026-03-30",
     readTime: 5,
-    author: "Brittney Allen",
+    author: "Ainhoa Allende",
     image: "blog1.webp",
     alt: "Salón tranquilo en tonos neutros con iluminación indirecta",
     excerpt:
@@ -181,7 +181,7 @@ export const articles = [
   },
   {
     slug: "calma-interiores-minimalistas",
-    title: "Creando Calma a Través de Interiores Minimalistas",
+    title: "Creando calma a través de interiores minimalistas",
     category: "Interiorismo",
     date: "2026-03-04",
     readTime: 4,
@@ -208,11 +208,11 @@ export const articles = [
   },
   {
     slug: "acabados-sostenibles",
-    title: "Cómo Elegir Acabados Sostenibles",
+    title: "Cómo elegir acabados sostenibles",
     category: "Sostenibilidad",
     date: "2026-02-10",
     readTime: 7,
-    author: "Matthew Nolter",
+    author: "Mikel Olano",
     image: "blogimage6.webp",
     alt: "Salón cálido con materiales naturales y chimenea",
     excerpt:
@@ -242,11 +242,11 @@ export const articles = [
   },
   {
     slug: "principios-diseno-pasivo",
-    title: "Principios del Diseño Pasivo",
+    title: "Principios del diseño pasivo",
     category: "Sostenibilidad",
     date: "2026-01-21",
     readTime: 7,
-    author: "Nathan Mora",
+    author: "Daniel Mora",
     image: "blog6.webp",
     alt: "Fachada moderna con criterios de diseño pasivo",
     excerpt:
@@ -269,11 +269,11 @@ export const articles = [
   },
   {
     slug: "restaurando-caracter-sin-perder-funcion",
-    title: "Restaurando el Carácter Sin Perder la Función",
+    title: "Restaurando el carácter sin perder la función",
     category: "Renovación",
     date: "2025-12-09",
     readTime: 6,
-    author: "Matthew Nolter",
+    author: "Mikel Olano",
     image: "blog2.webp",
     alt: "Cocina con barra de madera en una vivienda reformada",
     excerpt:
@@ -294,15 +294,15 @@ export const articles = [
 <p>Las instalaciones eléctricas y de fontanería, el aislamiento y la distribución de cocinas y baños casi siempre deben renovarse por completo. Hacerlo de forma discreta, sin romper los elementos que queremos conservar, es donde está el verdadero oficio.</p>
 <h2>Lo nuevo debe parecer nuevo</h2>
 <p>No intentamos imitar lo antiguo. Las intervenciones contemporáneas deben ser reconocibles, sencillas y reversibles, de modo que dialoguen con lo existente sin falsearlo.</p>
-<p>El resultado ideal es una casa en la que no se sabe muy bien qué es original y qué es nuevo, pero en la que todo funciona.</p>`,
+<p>El resultado ideal es una casa en la que lo original y lo nuevo se distinguen a simple vista, pero conviven con naturalidad y todo funciona.</p>`,
   },
   {
     slug: "celebrando-80-proyectos",
-    title: "Celebrando 80 Proyectos Completados",
-    category: "Noticias del Estudio",
+    title: "Celebrando 80 proyectos completados",
+    category: "Noticias del estudio",
     date: "2026-09-15",
     readTime: 3,
-    author: "Raul Vidal",
+    author: "Raúl Vidal",
     image: "blogimage1.webp",
     alt: "Buhardilla luminosa con lucernarios",
     excerpt:

@@ -118,7 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
           submitBtn.disabled = false;
           submitBtn.classList.remove("is-loading");
         }
-        if (submitLabel) submitLabel.textContent = "Enviar Mensaje";
+        if (submitLabel) submitLabel.textContent = "Enviar mensaje";
         if (submitNote) submitNote.classList.add("is-visible");
       });
   });
