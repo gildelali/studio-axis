@@ -18,9 +18,9 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 const index = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 
 const TEAM = {
-  "Mikel Olano": { img: "matthew.webp", role: "Fundador y arquitecto principal" },
-  "Daniel Mora": { img: "nathan.webp", role: "Arquitecto sénior" },
-  "Ainhoa Allende": { img: "brittney.webp", role: "Diseñadora de interiores" },
+  "Mikel Olano": { img: "mikelolano.webp", role: "Fundador y arquitecto principal" },
+  "Daniel Mora": { img: "danielmora.webp", role: "Arquitecto sénior" },
+  "Ainhoa Allende": { img: "ainhoaallende.webp", role: "Diseñadora de interiores" },
   "Sofía Reyes": { img: "sofiareyes.webp", role: "Diseñadora de interiores" },
   "Raúl Vidal": { img: "raulvidal.webp", role: "Coordinador de estudio" },
 };
