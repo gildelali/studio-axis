@@ -2,6 +2,19 @@
 
 Written 2 December 2026, at the end of a session on the Windows PC. Delete this file once everything below is done.
 
+## For Claude Code on the Mac: start here
+
+This repo was last worked on from a Windows PC, and that session's memory doesn't carry over, so this file is the full handoff. When the owner says "continue from NEXT-STEPS.md":
+
+1. Check that the Mac setup below has been done: the branch is `privacy-and-predeploy`, it's level with `origin`, and `node_modules` is installed. Help finish it if not.
+2. Then work through "To do, in order", starting with step 1 (the FormSubmit ID). Steps 1 and 2 need the owner's input (their real email for one test send, and their choice of public email), so ask rather than guess.
+3. Rules the owner set:
+   - Never put the owner's real email or phone number in any committed file or in `dist/`.
+   - Don't change the design or the Spanish copy without asking. The owner isn't a native Spanish speaker, so flag Spanish that looks wrong rather than leaving it.
+   - Commit with clear messages, and show a summary before pushing or merging.
+   - Edit generated pages (`proyectos/`, `blog/`, `legal/`) through `content/*.mjs` or `scripts/generate-pages.mjs`, then run `npm run generate`.
+   - Run `npm run build` and confirm it passes before every commit.
+
 ## Where things stand
 
 All of this work is on the branch **`privacy-and-predeploy`**, pushed to GitHub. It is **not merged into `main`**, so the Vercel mirror and alm-area.com still show the old site, including the old phone number and email.
@@ -26,17 +39,26 @@ Checked before pushing:
 - The layout is identical at 1440, 768 and 375px.
 - The form error and success paths both work.
 
-## On the Mac: pick up the work
+## On the Mac: bring your existing folder up to date
+
+Open your existing `studio-axis` folder in VS Code, open the terminal (Terminal > New Terminal) and run:
 
 ```bash
-git clone https://github.com/gildelali/studio-axis.git   # or, in an existing clone: git fetch
-cd studio-axis
-git switch privacy-and-predeploy
-npm install          # needed on a new machine (sharp installs a macOS build)
-npm run dev          # open the address it prints, ending in /wl/gilbert/studioaxis/
+git status                       # check you're in the repo, see if anything is uncommitted
+git fetch origin                 # download this evening's work from GitHub
+git switch privacy-and-predeploy # move to the branch with the changes
+git pull                         # make sure it's fully up to date
+npm install                      # update packages (sharp needs its macOS build)
+npm run dev                      # open the address it prints, ending in /wl/gilbert/studioaxis/
 ```
 
-Pages to look at: home, contact (2 info cards, footer with only the email), blog, `legal/aviso-legal.html`, and one project page.
+If something goes wrong:
+
+- **`git status` says "not a git repository":** the folder is a plain copy, not a clone. Clone a fresh copy instead with `git clone https://github.com/gildelali/studio-axis.git`, then run the commands above from `git switch` onwards.
+- **`git status` shows changed files:** those are old edits made on the Mac. If you don't need them, run `git stash` before `git switch`. They're kept aside, and `git stash drop` deletes them later.
+- **The VS Code "Sync" button** in the status bar only syncs the branch you're on. Switch to `privacy-and-predeploy` first (click the branch name, bottom left).
+
+Pages to look at: home, contact (2 info cards, footer with only the email), blog, `legal/aviso-legal.html`, and one project page. Until step 1 below is done, both forms show their error message. That's expected.
 
 ## To do, in order
 
