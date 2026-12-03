@@ -13,9 +13,22 @@ import path from "path";
 import { projects } from "../content/projects.mjs";
 import { articles } from "../content/articles.mjs";
 import { legalPages, AUTHOR } from "../content/legal.mjs";
+import { SITE_EMAIL } from "../site-config.js";
+import { addImageSizes } from "./image-size.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const index = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+
+// The hand-written pages hold the contact email as literal text (and the
+// generated pages copy their footer from index.html), so stop here if any
+// of them no longer matches SITE_EMAIL in site-config.js.
+for (const page of ["index.html", "studio.html", "projects.html", "blog.html", "contact.html"]) {
+  const html = fs.readFileSync(path.join(ROOT, page), "utf8");
+  const stale = [...html.matchAll(/mailto:([^"?]+)/g)].map((m) => m[1]).filter((e) => e !== SITE_EMAIL);
+  if (stale.length) {
+    throw new Error(`${page} links to ${[...new Set(stale)].join(", ")} but SITE_EMAIL is ${SITE_EMAIL}. Update the page.`);
+  }
+}
 
 const TEAM = {
   "Mikel Olano": { img: "mikelolano.webp", role: "Fundador y arquitecto principal" },
@@ -170,10 +183,13 @@ const finalCta = (heading) => `
         </div>
       </section>`;
 
+// Every <img> gets the real pixel width/height of its file, so the
+// browser reserves the space before it loads (CSS still sets the size).
 const write = (dir, slug, html) => {
   const out = path.join(ROOT, dir);
   fs.mkdirSync(out, { recursive: true });
-  fs.writeFileSync(path.join(out, `${slug}.html`), html);
+  const sized = addImageSizes(html, (src) => path.join(out, src));
+  fs.writeFileSync(path.join(out, `${slug}.html`), sized);
 };
 
 // Remove pages whose data entry no longer exists.
@@ -301,7 +317,7 @@ const blogCard = (a) => `
                 <span class="blog-date">${formatDate(a.date)}</span>
                 <h3 class="blog-title">${esc(a.title)}</h3>
                 <p class="blog-excerpt">${esc(a.excerpt)}</p>
-                <a href="${a.slug}.html" class="project-link">
+                <a href="${a.slug}.html" class="project-link" aria-label="Leer artículo: ${esc(a.title)}">
                   Leer artículo
                   <i class="fa-solid fa-arrow-right"></i>
                 </a>

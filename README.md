@@ -25,8 +25,10 @@ content/            data for generated pages (projects, articles, legal)
 scripts/
   generate-pages.mjs  builds proyectos/, blog/ and legal/ from content/
   optimize-images.mjs converts images to resized WebP
+  image-size.mjs      reads image sizes so every <img> gets width/height
 img/                optimised images
 public/             files copied as-is (favicon, app icons, social share image)
+site-config.js      contact email (SITE_EMAIL) and form address (FORM_ENDPOINT)
 *.html *.css *.js   main pages, styles and scripts
 ```
 
@@ -46,6 +48,8 @@ The main URL is set once in `vite.config.js` (`CANONICAL_URL`); canonical tags, 
 ## Editing content
 
 The pages in `proyectos/`, `blog/` and `legal/` are generated. Edit `content/*.mjs` or `scripts/generate-pages.mjs`, never the generated HTML, then run `npm run generate` (or `dev`/`build`). Their header and footer are copied from `index.html`, so footer changes go there.
+
+The contact email and the form address live in `site-config.js`: `SITE_EMAIL` (used by the generated pages and the form error message) and `FORM_ENDPOINT` (the FormSubmit URL used by the contact and newsletter forms). The five hand-written pages contain the email as plain text, and `npm run generate` stops with an error if any of them links to an address other than `SITE_EMAIL`, so change both together.
 
 The site is in Spanish (Spain). To keep the copy consistent:
 

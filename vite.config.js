@@ -7,12 +7,13 @@ import { defineConfig } from "vite";
 // CANONICAL_URL: the main address Google should index. Every
 //   canonical tag, og:url, og:image, sitemap.xml and robots.txt
 //   is built from it, wherever the site is hosted.
-// BASE_PATH: the folder the site is served from. Vercel serves it
-//   from the domain root; alm-area.com serves it from a sub-folder.
-//   Vercel sets process.env.VERCEL during its builds.
+// BASE_PATH: the folder the site is served from. Vercel and
+//   Cloudflare Pages serve it from the domain root (they set
+//   process.env.VERCEL / process.env.CF_PAGES during their builds);
+//   a local build is for alm-area.com, which serves it from a sub-folder.
 // ---------------------------------------------------------------
 const CANONICAL_URL = "https://alm-area.com/wl/gilbert/studioaxis/";
-const BASE_PATH = process.env.VERCEL ? "/" : "/wl/gilbert/studioaxis/";
+const BASE_PATH = process.env.VERCEL || process.env.CF_PAGES ? "/" : "/wl/gilbert/studioaxis/";
 
 const SITE_URL = CANONICAL_URL;
 

@@ -4,11 +4,11 @@
   and describe what the site really does with data.
 */
 
+import { SITE_EMAIL } from "../site-config.js";
+
 export const AUTHOR = {
   name: "Gilbert Delali Cudjoe",
-  email: "gildelali@gmail.com",
-  phone: "+34 745 091 851",
-  phoneHref: "+34745091851",
+  email: SITE_EMAIL,
   github: "https://github.com/gildelali",
   repo: "https://github.com/gildelali/studio-axis",
 };
@@ -31,7 +31,6 @@ export const legalPages = [
 <p>Este sitio ha sido diseñado y desarrollado por <strong>${AUTHOR.name}</strong> como parte de su portfolio profesional.</p>
 <ul>
   <li>Correo electrónico: <a href="mailto:${AUTHOR.email}">${AUTHOR.email}</a></li>
-  <li>Teléfono: <a href="tel:${AUTHOR.phoneHref}">${AUTHOR.phone}</a></li>
   <li>Código fuente: <a href="${AUTHOR.repo}" target="_blank" rel="noopener">${AUTHOR.repo.replace("https://", "")}</a></li>
 </ul>
 <h2>Contenido ficticio</h2>

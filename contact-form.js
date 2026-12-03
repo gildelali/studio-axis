@@ -4,11 +4,11 @@
   a basic email pattern check, and a lenient phone check (only
   runs if the visitor typed something in that optional field).
   On success, sends the message through FormSubmit (an email
-  relay - see FORM_ENDPOINT below), then shows a confirmation note
-  and resets the form.
+  relay - FORM_ENDPOINT lives in site-config.js), then shows a
+  confirmation note and resets the form.
 ==============================*/
 
-export const FORM_ENDPOINT = "https://formsubmit.co/ajax/gildelali@gmail.com";
+import { FORM_ENDPOINT, SITE_EMAIL, isFormEndpointSet } from "./site-config.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("contact-form");
@@ -93,13 +93,21 @@ document.addEventListener("DOMContentLoaded", () => {
     data._replyto = data.email;
     data._template = "table";
 
-    fetch(FORM_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(data),
-    })
-      .then((res) => {
+    // An unset or placeholder endpoint, an HTTP error, or a FormSubmit
+    // reply of { success: "false" } all end in the error message below.
+    Promise.resolve()
+      .then(() => {
+        if (!isFormEndpointSet()) throw new Error("FORM_ENDPOINT not set");
+        return fetch(FORM_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(data),
+        });
+      })
+      .then(async (res) => {
         if (!res.ok) throw new Error(res.status);
+        const reply = await res.json().catch(() => ({}));
+        if (String(reply.success) === "false") throw new Error(reply.message);
         if (submitNote) {
           submitNote.textContent =
             "Gracias por escribirnos. Te responderemos en menos de 48 horas.";
@@ -109,7 +117,7 @@ document.addEventListener("DOMContentLoaded", () => {
       .catch(() => {
         if (submitNote) {
           submitNote.textContent =
-            "No se ha podido enviar el mensaje. Inténtalo de nuevo o escribe a gildelali@gmail.com.";
+            `No se ha podido enviar el mensaje. Inténtalo de nuevo o escribe a ${SITE_EMAIL}.`;
           submitNote.classList.add("is-error");
         }
       })
