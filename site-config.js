@@ -17,7 +17,7 @@ export const SITE_EMAIL = "hola@studioaxis.example";
 // your real email address out of the public site code.
 // Used by contact-form.js (contact form) and blog-filter.js (newsletter).
 export const FORM_ENDPOINT =
-  "https://formsubmit.co/ajax/REPLACE_WITH_FORMSUBMIT_ID";
+  "https://formsubmit.co/ajax/04742c653d43af65a3d0e3901d50a932";
 
 // False while FORM_ENDPOINT is empty or still holds the placeholder, so the
 // forms show their error message instead of posting to a dead address.
